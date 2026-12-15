@@ -235,6 +235,11 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const touchOnly = ScrollTrigger.isTouch === 1;
+  if (touchOnly) {
+    // phones: keep the drift you can see (photos inside their frames + colour blocks),
+    // drop the near-invisible nudges of whole frames/labels — about 40% less work per frame
+    $$('.about__mediaWrap,.about__tag,.svc__img,.care__img,.g-item').forEach(el => el.removeAttribute('data-speed'));
+  }
   if (!reduce && window.ScrollSmoother) {
     gsap.registerPlugin(ScrollSmoother);
     smoother = ScrollSmoother.create({
@@ -242,12 +247,16 @@
       content: '#smooth-content',
       smooth: 1.2,
       effects: true,             // parallax on every device, phones included
-      smoothTouch: 0.1,          // light smoothing on phones, as before
+      smoothTouch: false,        // phones: native finger scrolling, no extra smoothing layer
       normalizeScroll: touchOnly // iPhone: the address bar can't resize the screen mid-scroll
     });
   }
 
   if (smoother) smoother.scrollTop(0);
+
+  // pause the looping pulses while scrolling (resume when the page settles)
+  ScrollTrigger.addEventListener('scrollStart', () => root.classList.add('is-scrolling'));
+  ScrollTrigger.addEventListener('scrollEnd', () => root.classList.remove('is-scrolling'));
 
   const goTo = target => {
     if (smoother) smoother.scrollTo(target, true, 'top top');
