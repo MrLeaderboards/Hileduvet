@@ -41,6 +41,7 @@ body{
   overflow-x:hidden;
 }
 img{display:block;max-width:100%}
+picture{display:block;position:absolute;inset:0} /* phone WebP wrapper: same box as its frame, so drift maths stays right */
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--brass);color:#fff}
@@ -569,3 +570,5 @@ html,body{overscroll-behavior:none}            /* no rubber-band bounce dragging
   .svc__block{right:-4%}
   .svc:nth-of-type(even) .svc__block{left:-4%}
 }
+/* looping pulses rest while the page is moving, so every frame goes to scrolling */
+.is-scrolling .book-fab__ring,.is-scrolling .book-fab__icon::after,.is-scrolling .scroll-cue i{animation-play-state:paused}
