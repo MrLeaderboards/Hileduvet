@@ -242,7 +242,9 @@
       content: '#smooth-content',
       smooth: 1,
       effects: !touchOnly,      // parallax speeds only with a mouse/trackpad
-      smoothTouch: false        // phones keep their own native, buttery scrolling
+      smoothTouch: false,       // phones keep their own native, buttery scrolling
+      normalizeScroll: touchOnly // iPhone: scrolling stays in step with the animations and the
+                                 // address bar can't resize the screen mid-scroll (the "jump")
     });
   }
 
