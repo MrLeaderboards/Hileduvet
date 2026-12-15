@@ -157,7 +157,7 @@
 <!-- ============ NAV (outside the smoother so it stays fixed) ============ -->
 <header class="nav" id="nav">
   <a href="#top" class="brand" data-goto="#top" aria-label="HILEDUVET">
-    <img class="brand__logo" src="img/logo.png" alt="Logo HILEDUVET" width="42" height="42">
+    <img class="brand__logo" src="img/logo-sm.png" alt="Logo HILEDUVET" width="42" height="42">
     <span class="brand__text">
       <span class="brand__name">HILEDUVET</span>
       <span class="brand__sub">Cabinet Veterinar · Állatorvosi Rendelő</span>
@@ -186,7 +186,7 @@
 </header>
 
 <!-- ============ ONLINE BOOKING BUTTON (Digitail) - appears after the landing scene, then follows the page ============ -->
-<a class="book-fab" id="bookFab" href="https://vet.digitail.io/clinics/cabinet-veterinar-hileduvet-allatorvosi-rendelo" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+<a class="book-fab" id="bookFab" href="https://vet.digitail.io/clinics/cabinet-veterinar-hileduvet-allatorvosi-rendelo" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
   <span class="book-fab__ring" aria-hidden="true"></span>
   <span class="book-fab__ring book-fab__ring--2" aria-hidden="true"></span>
   <span class="book-fab__icon" aria-hidden="true">
@@ -525,7 +525,7 @@
         <div class="rv">
           <h4 data-i18n="pr.addrT">Adresă</h4>
           <address>Str. Verii nr. 6<br>Reghin, Mureș</address>
-          <a class="p-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Strada+Verii+6,+Reghin,+Rom%C3%A2nia" target="_blank" rel="noopener"><span data-i18n="pr.map">Indicații de drum</span> ↗</a>
+          <a class="p-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Strada+Verii+6,+Reghin,+Rom%C3%A2nia" target="_blank" rel="noopener noreferrer"><span data-i18n="pr.map">Indicații de drum</span> ↗</a>
         </div>
         <div class="rv">
           <h4 data-i18n="pr.phoneT">Telefon</h4>
@@ -535,7 +535,11 @@
         </div>
       </div>
       <div class="p-map rv">
-        <iframe title="Hartă: Cabinet Veterinar HILEDUVET, Str. Verii nr. 6, Reghin" src="https://www.google.com/maps?q=Strada%20Verii%206%2C%20Reghin%2C%20Rom%C3%A2nia&amp;z=16&amp;hl=ro&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <button class="p-map__load" id="mapLoad" type="button" data-title="Hartă: Cabinet Veterinar HILEDUVET, Str. Verii nr. 6, Reghin" data-src="https://www.google.com/maps?q=Strada%20Verii%206%2C%20Reghin%2C%20Rom%C3%A2nia&amp;z=16&amp;hl=ro&amp;output=embed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <b data-i18n="map.load">Afișează harta</b>
+          <small data-i18n="map.note">Harta se încarcă de la Google Maps doar dacă apăsați aici.</small>
+        </button>
         <div class="p-map__pin"><b>HILEDUVET</b> · Str. Verii nr. 6, Reghin</div>
       </div>
     </div>
@@ -552,8 +556,8 @@
     <div class="reviews__ctrl rv">
       <button class="round" type="button" id="revPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="round" type="button" id="revNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cabinet+Veterinar+HILEDUVET+Reghin" target="_blank" rel="noopener" data-i18n="rev.google">Recenzie pe Google</a>
-      <a class="btn btn--ghost" href="https://www.facebook.com/hileduvet" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cabinet+Veterinar+HILEDUVET+Reghin" target="_blank" rel="noopener noreferrer" data-i18n="rev.google">Recenzie pe Google</a>
+      <a class="btn btn--ghost" href="https://www.facebook.com/hileduvet" target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
   </div>
   <div class="rev-track" id="revTrack" tabindex="0" aria-label="Recenzii"></div>
@@ -565,7 +569,7 @@
 <footer class="footer">
   <div class="footer__cols">
     <div class="footer__brand">
-      <img class="footer__logo" src="img/logo.png" alt="Logo HILEDUVET" width="52" height="51" loading="lazy">
+      <img class="footer__logo" src="img/logo-sm.png" alt="Logo HILEDUVET" width="52" height="51" loading="lazy">
       <div>
         <b>HILEDUVET</b>
         <span>Cabinet Veterinar<br>Állatorvosi Rendelő</span>
@@ -580,11 +584,12 @@
       <h4 data-i18n="ft.contact">Contact</h4>
       <p>Str. Verii nr. 6, Reghin</p>
       <p><a href="tel:+40743403419">0743 403 419</a></p>
-      <p><a href="https://www.facebook.com/hileduvet" target="_blank" rel="noopener">Facebook ↗</a></p>
+      <p><a href="https://www.facebook.com/hileduvet" target="_blank" rel="noopener noreferrer">Facebook ↗</a></p>
     </div>
   </div>
   <div class="footer__bar">
-    <span>© <span id="yr">2026</span> Cabinet Veterinar HILEDUVET</span>
+    <span>© <span id="yr">2026</span> Cabinet Veterinar HILEDUVET · <a class="footer__privacy" href="privacy.html" data-i18n="ft.privacy">Politica de confidențialitate</a></span>
+    <a class="anpc" href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer"><img src="img/anpc.png" width="250" height="50" alt="ANPC – Soluționarea alternativă a litigiilor" loading="lazy" decoding="async"></a>
     <a href="#top" data-goto="#top" data-i18n="ft.top">Înapoi sus ↑</a>
   </div>
 </footer>

@@ -1,0 +1,6 @@
+OK   manrope-latin-200.woff2 13800 bytes
+OK   manrope-latin-300.woff2 14320 bytes
+OK   manrope-latin-500.woff2 14336 bytes
+OK   manrope-latin-ext-200.woff2 7984 bytes
+OK   manrope-latin-ext-300.woff2 8412 bytes
+OK   manrope-latin-ext-500.woff2 8312 bytes

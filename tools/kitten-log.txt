@@ -1,0 +1,2 @@
+OK   img\gal-kitten.jpg 90930 bytes
+OK   img\gal-kitten-alt.jpg 142731 bytes
