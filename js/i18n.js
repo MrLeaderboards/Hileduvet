@@ -55,6 +55,7 @@ window.I18N = {
     "svc.real":"Fotografie din cabinet · Reghin",
     "care.tag":"Sala de așteptare · Reghin",
     "book.cta":"Programare online","book.sub":"Alegeți ora care vă convine",
+    "map.load":"Afișează harta","map.note":"Harta se încarcă de la Google Maps doar dacă apăsați aici.","ft.privacy":"Politica de confidențialitate","book.privacy":"Confidențialitate",
     day:[
       ["Ușile se deschid", "Prima oprire: cabinetul de consultații, cu masa de examinare din inox reglabilă pe înălțime. Examinare, întrebări, un plan clar."],
       ["Vaccinări", "Protecție la timp, de la primele luni până la anii de senior, trecută în carnetul de sănătate HILEDUVET."],
@@ -118,6 +119,7 @@ window.I18N = {
     "svc.real":"Fotó a rendelőből · Szászrégen",
     "care.tag":"Váróterem · Szászrégen",
     "book.cta":"Online időpontfoglalás","book.sub":"Válassza ki az Önnek megfelelő időpontot",
+    "map.load":"Térkép megjelenítése","map.note":"A térkép csak akkor töltődik be a Google Mapsről, ha ide kattint.","ft.privacy":"Adatvédelmi tájékoztató","book.privacy":"Adatvédelem",
     day:[
       ["Kinyílnak az ajtók", "Az első állomás a vizsgáló, az állítható magasságú rozsdamentes asztallal. Vizsgálat, kérdések, világos terv."],
       ["Védőoltások", "Időben érkező védelem az első hónapoktól az idős korig, bejegyezve a HILEDUVET egészségügyi könyvbe."],
@@ -181,6 +183,7 @@ window.I18N = {
     "svc.real":"Photographed at the clinic · Reghin",
     "care.tag":"Waiting room · Reghin",
     "book.cta":"Book online","book.sub":"Pick a time that suits you",
+    "map.load":"Show the map","map.note":"The map loads from Google Maps only if you click here.","ft.privacy":"Privacy policy","book.privacy":"Privacy",
     day:[
       ["The doors open", "First stop: the consulting room and its height-adjustable stainless-steel table. An exam, your questions, a clear plan."],
       ["Vaccinations", "Timely protection, from the first months to the senior years, recorded in the HILEDUVET health booklet."],
@@ -307,6 +310,7 @@ window.I18N = {
     "rev.google":"Auf Google bewerten",
     "rev.sample":"Beispielbewertungen — durch echte Bewertungen in js/reviews.js ersetzen",
     "book.cta":"Online-Termin buchen","book.sub":"Wählen Sie Ihre Wunschzeit",
+    "map.load":"Karte anzeigen","map.note":"Die Karte wird nur von Google Maps geladen, wenn Sie hier klicken.","ft.privacy":"Datenschutzerklärung","book.privacy":"Datenschutz",
     day:[["Die Türen öffnen sich", "Erster Halt: der Behandlungsraum mit dem höhenverstellbaren Edelstahltisch. Untersuchung, Ihre Fragen, ein klarer Plan."], ["Impfungen", "Schutz zur richtigen Zeit, von den ersten Lebensmonaten bis ins hohe Alter – eingetragen im HILEDUVET-Gesundheitspass."], ["Das Labor", "Hämatologie-Analysegerät, Zentrifuge und Mikroskop arbeiten hier, in der Praxis: Hämatologie, Biochemie, Hormone und Immunologie – für Entscheidungen auf Basis von Daten."], ["Ultraschall & Röntgen", "Im Röntgenraum: das Röntgengerät mit eigenem Tisch. Und der Ultraschall zeigt die inneren Organe ganz ohne Schmerzen."], ["Chirurgie", "Im OP-Raum: Narkosegerät, Überwachung und OP-Leuchte. Jeder Eingriff wird vorher erklärt und danach nachbetreut."], ["Feierabend", "Der letzte Patient geht nach Hause. Morgen öffnen sich die Türen wieder um 10:00."]]
   }
 };

@@ -10,6 +10,8 @@
   /* Refresh always starts the experience over: back to the closed doors, every animation reset.
      The browser would otherwise restore the old scroll position (or jump to a #section). */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const isReload = navEntry ? navEntry.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0, 0);
   window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
@@ -46,6 +48,7 @@
     });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     moveThumb(animate);
+    $$('a[href^="privacy.html"]').forEach(a => a.setAttribute('href', 'privacy.html' + (l === 'ro' ? '' : '?lang=' + l)));
     renderSlotText(currentSlot);
     renderChips();
     renderReviews();
@@ -113,8 +116,8 @@
     if (!hasGsap || instant || reduce) {
       clockVal.textContent = SLOTS[i];
       renderSlotText(i);
-      dayImgs.forEach(im => { im.style.clipPath = 'inset(100% 0 0 0)'; });
-      img.style.clipPath = 'inset(0 0 0 0)';
+      dayImgs.forEach(im => { im.style.opacity = 0; im.style.visibility = 'hidden'; });
+      img.style.opacity = 1; img.style.visibility = 'visible';
       return;
     }
 
@@ -125,9 +128,10 @@
       .fromTo([clockVal, dayTitle, dayText], { yPercent: 60 * dir, opacity: 0 },
         { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05 });
 
+    // fade + settle (opacity/transform only: the graphics card does it, no repaint)
     gsap.fromTo(img,
-      { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', scale: 1.14 },
-      { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', overwrite: true });
+      { autoAlpha: 0, scale: 1.08, yPercent: 4 * dir },
+      { autoAlpha: 1, scale: 1, yPercent: 0, duration: 0.9, ease: 'expo.out', overwrite: true });
   }
 
   /* ================= reviews ================= */
@@ -157,6 +161,16 @@
   $('#revTrack')?.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); }
+  });
+
+  /* ================= map: click to load ================= */
+  const mapBtn = $('#mapLoad');
+  if (mapBtn) mapBtn.addEventListener('click', () => {
+    const box = mapBtn.closest('.p-map');
+    const f = document.createElement('iframe');
+    f.title = mapBtn.dataset.title; f.src = mapBtn.dataset.src; f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer'; f.allowFullscreen = true;
+    box.insertBefore(f, box.firstChild); box.classList.add('is-loaded');
   });
 
   /* ================= opening hours status (Romania time) ================= */
@@ -203,7 +217,7 @@
     });
   };
 
-  let smoother = null, welcomeST = null, dayST = null;
+  let smoother = null, welcomeST = null, dayST = null, heroTl = null;
   const scrollToY = y => {
     if (smoother) smoother.scrollTo(y, true);
     else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
@@ -220,14 +234,15 @@
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
+  const touchOnly = ScrollTrigger.isTouch === 1;
   if (!reduce && window.ScrollSmoother) {
     gsap.registerPlugin(ScrollSmoother);
     smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1.2,
-      effects: true,
-      smoothTouch: 0.1
+      smooth: 1,
+      effects: !touchOnly,      // parallax speeds only with a mouse/trackpad
+      smoothTouch: false        // phones keep their own native, buttery scrolling
     });
   }
 
@@ -265,7 +280,7 @@
     // Layers that are huge or image-heavy (the wall) only ever change opacity, never
     // visibility, so the browser keeps them painted and never has to redraw them mid-scroll.
     // scrub:true - ScrollSmoother already smooths the scroll, so no second lag on top of it.
-    const tl = gsap.timeline({
+    const tl = heroTl = gsap.timeline({
       defaults: { ease: 'none', immediateRender: false },
       scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=300%', scrub: true, pin: true }
     });
@@ -315,12 +330,14 @@
 
   /* ---------- DAY: pinned clock scrubbing 10:00 → 20:00 ---------- */
   if (!reduce) {
+    let dotTrack = $('.scrub__track').offsetWidth;
+    ScrollTrigger.addEventListener('refreshInit', () => { dotTrack = $('.scrub__track').offsetWidth; });
     dayST = ScrollTrigger.create({
       trigger: '#zi', start: 'top top', end: '+=420%', pin: true,
       onUpdate(self) {
         const p = self.progress;
         gsap.set('#scrubFill', { scaleX: p });
-        gsap.set('#scrubDot', { left: (p * 100) + '%' });
+        gsap.set('#scrubDot', { x: p * dotTrack });
         setSlot(Math.round(p * (SLOTS.length - 1)));
       }
     });
@@ -343,21 +360,30 @@
         xPercent: 0, opacity: 1, duration: 1.4, ease: 'expo.out',
         scrollTrigger: { trigger: svc, start: 'top 80%', once: true }
       });
-      gsap.fromTo($('.svc__img', svc), { clipPath: 'inset(12% 12% 12% 12% round 4px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 4px)', duration: 1.6, ease: 'expo.out',
+      gsap.fromTo($('.svc__img', svc), { autoAlpha: 0, scale: 0.94 }, {
+        autoAlpha: 1, scale: 1, duration: 1.6, ease: 'expo.out',
         scrollTrigger: { trigger: svc, start: 'top 82%', once: true }
       });
     });
-    gsap.fromTo('.care', { backgroundColor: '#1E7B3C' }, {
-      backgroundColor: '#155C30', ease: 'none',
-      scrollTrigger: { trigger: '.care', start: 'top bottom', end: 'top 30%', scrub: true }
-    });
+    // (the green section keeps a fixed colour: animating a background repaints the whole section every frame)
   } else {
     $$('.g-item').forEach(i => i.classList.add('is-in'));
   }
 
   booted = true;
-  window.addEventListener('load', () => { window.scrollTo(0, 0); if (smoother) smoother.scrollTop(0); ScrollTrigger.refresh(); });
+
+  /* Refresh: start again from the first caption ("Totul începe cu o privire atentă"),
+     with every animation reset. A first visit still starts at the closed doors. */
+  const heroST = ScrollTrigger.getAll().find(t => t.trigger && t.trigger.id === 'hero' && t.pin);
+  const toCaption = () => {
+    if (!isReload || !heroST || !heroTl) return;
+    const at = Math.min(1, 5.35 / heroTl.duration());      // caption fully in
+    const y = heroST.start + (heroST.end - heroST.start) * at;
+    if (smoother) smoother.scrollTo(y, false); else window.scrollTo(0, y);
+    heroTl.progress(at); setFab(true);
+  };
+  window.addEventListener('load', () => { window.scrollTo(0, 0); if (smoother) smoother.scrollTop(0); ScrollTrigger.refresh(); toCaption(); });
+  toCaption();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   setInterval(updateStatus, 60000);
 })();
