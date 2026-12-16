@@ -395,17 +395,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .p-info p{font-size:.88rem;color:var(--muted);margin-top:10px;font-weight:300}
 .p-map{position:relative;min-height:460px;border-radius:8px;overflow:hidden;background:var(--stone);box-shadow:0 40px 80px -45px rgba(40,30,20,.5)}
 .p-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.12) contrast(1.03)}
-.p-map__load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:var(--ink);
-  background:
-    linear-gradient(0deg,rgba(247,245,240,.55),rgba(247,245,240,.55)),
-    repeating-linear-gradient(0deg,transparent 0 46px,rgba(27,31,28,.06) 46px 47px),
-    repeating-linear-gradient(90deg,transparent 0 46px,rgba(27,31,28,.06) 46px 47px),
-    radial-gradient(60% 50% at 50% 45%,#E6EEE4,#DCE4DA);
-  transition:background-color .2s}
-.p-map__load svg{width:34px;height:34px;color:var(--brass)}
-.p-map__load b{font:300 1.35rem/1.1 var(--serif)}
-.p-map__load small{font-size:.8rem;color:var(--muted);max-width:26em}
-.p-map__load:hover b{text-decoration:underline;text-underline-offset:4px}
+.p-map__load{position:absolute;inset:0;display:block;padding:0;border:0;cursor:pointer;background:#EDEFE9;color:var(--ink);text-align:left}
+.p-map__load picture{position:absolute;inset:0}
+.p-map__img{width:100%;height:100%;object-fit:cover;object-position:50% 39%;filter:grayscale(.35) sepia(.12) contrast(1.03);transition:transform .9s var(--ease)}
+.p-map__load:hover .p-map__img{transform:scale(1.025)}
+/* the "load live map" pill: top-centre, clear of the clinic pin */
+.p-map__cta{position:absolute;z-index:2;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  padding:10px 20px 10px 12px;border-radius:999px;background:rgba(247,245,240,.96);white-space:nowrap;
+  box-shadow:0 14px 30px -14px rgba(20,30,20,.45),0 0 0 1px rgba(27,31,28,.06);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.p-map__cta svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--green,#1E7B3C);color:#fff;flex:none}
+.p-map__cta b{display:block;font:400 1rem/1.15 var(--sans,inherit)}
+.p-map__cta small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
+.p-map__load:hover .p-map__cta,.p-map__load:focus-visible .p-map__cta{transform:translateX(-50%) translateY(-2px);box-shadow:0 18px 34px -14px rgba(20,30,20,.5),0 0 0 1px rgba(27,31,28,.08)}
+.p-map__credit{position:absolute;z-index:2;right:0;bottom:0;padding:2px 8px;font:400 10px/1.4 Arial,sans-serif;color:#444;background:rgba(255,255,255,.75);border-top-left-radius:4px}
+@media (max-width:520px){ .p-map__cta{top:14px;gap:10px;padding:8px 16px 8px 8px} .p-map__cta b{font-size:.92rem} .p-map__cta small{font-size:.66rem} .p-map__pin{bottom:26px} }
 .p-map.is-loaded .p-map__load{display:none}
 .p-map__pin{position:absolute;left:16px;bottom:16px;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;
   background:rgba(247,245,240,.94);font-size:.8rem;box-shadow:0 8px 24px -10px rgba(0,0,0,.3)}
