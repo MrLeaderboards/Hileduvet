@@ -240,23 +240,36 @@
     // drop the near-invisible nudges of whole frames/labels — about 40% less work per frame
     $$('.about__mediaWrap,.about__tag,.svc__img,.care__img,.g-item').forEach(el => el.removeAttribute('data-speed'));
   }
-  if (!reduce && window.ScrollSmoother) {
+  if (!reduce && window.ScrollSmoother && !touchOnly) {
+    // desktop: ScrollSmoother glide + parallax
     gsap.registerPlugin(ScrollSmoother);
     smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
       smooth: 1.2,
-      effects: true,             // parallax on every device, phones included
-      smoothTouch: false,        // phones: native finger scrolling, no extra smoothing layer
-      normalizeScroll: touchOnly // iPhone: the address bar can't resize the screen mid-scroll
+      effects: true
+    });
+  }
+  if (!reduce && touchOnly) {
+    // phones/tablets: the device's own scrolling (nothing moves the page by hand, so nothing can
+    // freeze mid-swipe). The drift is rebuilt as scroll-linked tweens that run during the swipe
+    $$('[data-speed]').forEach(el => {
+      const sp = el.dataset.speed;
+      if (sp === 'auto') {
+        // photo drifting inside its frame (photo is 122% tall, so ±9% stays inside the frame)
+        const frame = el.parentElement.tagName === 'PICTURE' ? el.parentElement.parentElement : el.parentElement;
+        gsap.fromTo(el, { yPercent: -9 }, { yPercent: 9, ease: 'none',
+          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: -1 } });
+      } else {
+        const s = parseFloat(sp) - 1; if (!s) return;
+        const dist = () => (innerHeight + el.offsetHeight) * s / 2;
+        gsap.fromTo(el, { y: () => dist() }, { y: () => -dist(), ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true, refreshPriority: -1 } });
+      }
     });
   }
 
   if (smoother) smoother.scrollTop(0);
-
-  // pause the looping pulses while scrolling (resume when the page settles)
-  ScrollTrigger.addEventListener('scrollStart', () => root.classList.add('is-scrolling'));
-  ScrollTrigger.addEventListener('scrollEnd', () => root.classList.remove('is-scrolling'));
 
   const goTo = target => {
     if (smoother) smoother.scrollTo(target, true, 'top top');
@@ -342,14 +355,18 @@
   if (!reduce) {
     let dotTrack = $('.scrub__track').offsetWidth;
     ScrollTrigger.addEventListener('refreshInit', () => { dotTrack = $('.scrub__track').offsetWidth; });
-    dayST = ScrollTrigger.create({
-      trigger: '#zi', start: 'top top', end: '+=420%', pin: true,
-      onUpdate(self) {
-        const p = self.progress;
-        gsap.set('#scrubFill', { scaleX: p });
-        gsap.set('#scrubDot', { x: p * dotTrack });
-        setSlot(Math.round(p * (SLOTS.length - 1)));
-      }
+    // desktop/tablet only — on phones the section is removed (see css), so no pin is created there
+    gsap.matchMedia().add('(min-width: 821px)', () => {
+      dayST = ScrollTrigger.create({
+        trigger: '#zi', start: 'top top', end: '+=420%', pin: true,
+        onUpdate(self) {
+          const p = self.progress;
+          gsap.set('#scrubFill', { scaleX: p });
+          gsap.set('#scrubDot', { x: p * dotTrack });
+          setSlot(Math.round(p * (SLOTS.length - 1)));
+        }
+      });
+      return () => { dayST = null; };
     });
   }
 
@@ -392,7 +409,13 @@
     if (smoother) smoother.scrollTo(y, false); else window.scrollTo(0, y);
     heroTl.progress(at); setFab(true);
   };
-  window.addEventListener('load', () => { window.scrollTo(0, 0); if (smoother) smoother.scrollTop(0); ScrollTrigger.refresh(); toCaption(); });
+  window.addEventListener('load', () => {
+    window.scrollTo(0, 0); if (smoother) smoother.scrollTop(0); ScrollTrigger.refresh(); toCaption();
+    // phones scroll natively: ScrollTrigger's own load-time recalculation restores the old position,
+    // so jump to the caption again once that has finished
+    if (isReload) { const again = () => { ScrollTrigger.removeEventListener('refresh', again); requestAnimationFrame(toCaption); };
+      ScrollTrigger.addEventListener('refresh', again); setTimeout(toCaption, 250); }
+  });
   toCaption();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   setInterval(updateStatus, 60000);
