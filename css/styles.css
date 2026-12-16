@@ -576,3 +576,8 @@ html,body{overscroll-behavior:none}            /* no rubber-band bounce dragging
 
 /* phones: "O zi la cabinet" is left out entirely (section + its menu link) */
 @media (max-width:820px){ #zi, .nav__links a[href="#zi"]{display:none} }
+
+/* phones/tablets: sharper phone screenshot of the map; on phones the box takes the picture's own
+   shape so it is shown at its real sharpness instead of being blown up to fill a tall box */
+@media (max-width:820px){ .p-map__img{object-position:50% 47%} }
+@media (max-width:520px){ .p-map{min-height:0;aspect-ratio:4/3} }
