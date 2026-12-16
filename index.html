@@ -37,8 +37,8 @@
 <meta name="apple-mobile-web-app-title" content="HILEDUVET">
 
 <link rel="preload" href="img/clinic-waiting-room.jpg" as="image">
-<link rel="stylesheet" href="css/fonts.css?v=20261216">
-<link rel="stylesheet" href="css/styles.css?v=20261216">
+<link rel="stylesheet" href="css/fonts.css?v=20261216b">
+<link rel="stylesheet" href="css/styles.css?v=20261216b">
 <noscript><style>.rv{opacity:1!important;transform:none!important}.g-item .frame::before{display:none}</style></noscript>
 
 <!-- structured data: tells Google this is a vet clinic, with address, phone and hours -->
@@ -536,9 +536,12 @@
       </div>
       <div class="p-map rv">
         <button class="p-map__load" id="mapLoad" type="button" data-title="Hartă: Cabinet Veterinar HILEDUVET, Str. Verii nr. 6, Reghin" data-src="https://www.google.com/maps?q=Strada%20Verii%206%2C%20Reghin%2C%20Rom%C3%A2nia&amp;z=16&amp;hl=ro&amp;output=embed">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <b data-i18n="map.load">Afișează harta</b>
-          <small data-i18n="map.note">Harta se încarcă de la Google Maps doar dacă apăsați aici.</small>
+          <picture><source type="image/webp" srcset="img/map-preview.webp"><img class="p-map__img" src="img/map-preview.jpg" width="776" height="500" alt="Hartă cu locația cabinetului HILEDUVET, Str. Verii nr. 6, Reghin" loading="lazy" decoding="async"></picture>
+          <span class="p-map__cta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span><b data-i18n="map.load">Afișează harta live</b><small data-i18n="map.note">Se încarcă de la Google Maps doar la apăsare</small></span>
+          </span>
+          <span class="p-map__credit">Date hartă ©2026 Google</span>
         </button>
         <div class="p-map__pin"><b>HILEDUVET</b> · Str. Verii nr. 6, Reghin</div>
       </div>
@@ -600,8 +603,8 @@
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/scrolltrigger.min.js"></script>
 <script src="js/vendor/scrollsmoother.min.js"></script>
-<script src="js/i18n.js?v=20261216"></script>
-<script src="js/reviews.js?v=20261216"></script>
-<script src="js/script.js?v=20261216"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/reviews.js?v=20261216b"></script>
+<script src="js/script.js?v=20261216b"></script>
 </body>
 </html>
