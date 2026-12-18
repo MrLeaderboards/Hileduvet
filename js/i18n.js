@@ -6,7 +6,7 @@ window.I18N = {
     "hero.left":"Îngrijire<br>făcută bine",
     "hero.right":"Pe strada Verii,<br>în Reghin",
     "hero.para":"Cabinet veterinar modern pentru câini, pisici și toți cei dragi. Consultații, chirurgie, laborator și imagistică, sub același acoperiș.",
-    "hero.cta":"Programează o vizită","hero.meta":"L–V 10:00–20:00 · S 10:00–12:00","hero.cue":"Derulați",
+    "hero.cta":"Programează o vizită","hero.meta":"L–V 14:00–19:00 · S 10:00–12:00","hero.cue":"Derulați",
     "hero.cap1":"Totul începe<br>cu o privire atentă","hero.cap1s":"Consultații fără grabă, explicate pe înțelesul dumneavoastră.",
     "hero.cap2":"Și cu viața de după","hero.cap2s":"Pentru ca ei să se întoarcă acolo unde le e locul: alergând, acasă, alături de voi.",
     "about.eyebrow":"Despre noi","about.title":"Medicină modernă<br>Răbdare de familie",
@@ -62,7 +62,7 @@ window.I18N = {
       ["Laboratorul", "Analizorul hematologic, centrifuga și microscopul lucrează aici, în cabinet: hematologie, biochimie, hormoni și teste imunologice, pentru decizii bazate pe date."],
       ["Ecografie & radiologie", "În camera de radiologie, aparatul de raze X și masa dedicată. Iar ecografia arată organele interne fără durere."],
       ["Chirurgie", "În sala de operație: aparat de anestezie, monitorizare și lampă chirurgicală. Fiecare intervenție e explicată dinainte și urmărită după."],
-      ["Spre casă", "Ultimul pacient pleacă. Mâine, ușile se deschid din nou la 10:00."]
+      ["Spre casă", "Ultimul pacient pleacă. Mâine, ușile se deschid din nou la 14:00."]
     ]
   },
 
@@ -71,7 +71,7 @@ window.I18N = {
     "hero.left":"Gondoskodás,<br>ahogy kell",
     "hero.right":"Szászrégenben,<br>a Verii utcában",
     "hero.para":"Modern állatorvosi rendelő kutyáknak, macskáknak és minden kedvencnek. Konzultáció, sebészet, labor és képalkotás, egy fedél alatt.",
-    "hero.cta":"Időpontot kérek","hero.meta":"H–P 10:00–20:00 · Szo 10:00–12:00","hero.cue":"Görgessen",
+    "hero.cta":"Időpontot kérek","hero.meta":"H–P 14:00–19:00 · Szo 10:00–12:00","hero.cue":"Görgessen",
     "hero.cap1":"Minden egy figyelmes<br>pillantással kezdődik","hero.cap1s":"Kapkodás nélküli vizsgálat, érthető magyarázattal.",
     "hero.cap2":"És az élettel utána","hero.cap2s":"Hogy visszatérhessenek oda, ahová tartoznak: futni, haza, Önökhöz.",
     "about.eyebrow":"Rólunk","about.title":"Modern orvoslás<br>Családias türelem",
@@ -126,7 +126,7 @@ window.I18N = {
       ["A labor", "A hematológiai analizátor, a centrifuga és a mikroszkóp itt dolgozik, a rendelőben: hematológia, biokémia, hormonok és immunológia — adatokra épülő döntésekhez."],
       ["Ultrahang és röntgen", "A röntgenszobában a röntgenkészülék és a vizsgálóasztal. Az ultrahang pedig fájdalommentesen mutatja meg a belső szerveket."],
       ["Sebészet", "A műtőben: altatógép, monitorozás és műtőlámpa. Minden beavatkozást előre elmagyarázunk, és utána is nyomon követünk."],
-      ["Hazafelé", "Az utolsó páciens is hazaindul. Holnap 10:00-kor újra nyitunk."]
+      ["Hazafelé", "Az utolsó páciens is hazaindul. Holnap 14:00-kor újra nyitunk."]
     ]
   },
 
@@ -135,7 +135,7 @@ window.I18N = {
     "hero.left":"Care,<br>done properly",
     "hero.right":"On Verii Street,<br>in Reghin",
     "hero.para":"A modern veterinary clinic for dogs, cats and every companion in between. Consultations, surgery, laboratory and imaging, under one roof.",
-    "hero.cta":"Book a visit","hero.meta":"Mon–Fri 10:00–20:00 · Sat 10:00–12:00","hero.cue":"Scroll",
+    "hero.cta":"Book a visit","hero.meta":"Mon–Fri 14:00–19:00 · Sat 10:00–12:00","hero.cue":"Scroll",
     "hero.cap1":"It all begins<br>with a careful look","hero.cap1s":"Unhurried consultations, explained in plain words.",
     "hero.cap2":"And the life that follows","hero.cap2s":"So they get back to where they belong: running, home, with you.",
     "about.eyebrow":"About us","about.title":"Modern medicine<br>A family's patience",
@@ -190,7 +190,7 @@ window.I18N = {
       ["The laboratory", "The haematology analyser, centrifuge and microscope work here, in the clinic: haematology, biochemistry, hormones and immunology, so decisions rest on data."],
       ["Ultrasound & X-ray", "In the X-ray room: the X-ray unit and its own table. And ultrasound shows the internal organs without any pain."],
       ["Surgery", "In the operating room: anaesthesia machine, monitoring and a surgical lamp. Every procedure is explained beforehand and followed up after."],
-      ["Home time", "The last patient heads home. Tomorrow, the doors open again at 10:00."]
+      ["Home time", "The last patient heads home. Tomorrow, the doors open again at 14:00."]
     ]
   },
 
@@ -205,7 +205,7 @@ window.I18N = {
     "hero.right":"In der Strada Verii,<br>in Reghin",
     "hero.para":"Eine moderne Tierarztpraxis für Hunde, Katzen und alle anderen Lieblinge. Sprechstunde, Chirurgie, Labor und Bildgebung unter einem Dach.",
     "hero.cta":"Termin vereinbaren",
-    "hero.meta":"Mo–Fr 10:00–20:00 · Sa 10:00–12:00",
+    "hero.meta":"Mo–Fr 14:00–19:00 · Sa 10:00–12:00",
     "hero.cue":"Scrollen",
     "hero.cap1":"Alles beginnt<br>mit einem aufmerksamen Blick",
     "hero.cap1s":"Untersuchungen ohne Eile, verständlich erklärt.",
@@ -311,6 +311,6 @@ window.I18N = {
     "rev.sample":"Beispielbewertungen — durch echte Bewertungen in js/reviews.js ersetzen",
     "book.cta":"Online-Termin buchen","book.sub":"Wählen Sie Ihre Wunschzeit",
     "map.load":"Live-Karte anzeigen","map.note":"Wird nur beim Antippen von Google Maps geladen","ft.privacy":"Datenschutzerklärung","book.privacy":"Datenschutz",
-    day:[["Die Türen öffnen sich", "Erster Halt: der Behandlungsraum mit dem höhenverstellbaren Edelstahltisch. Untersuchung, Ihre Fragen, ein klarer Plan."], ["Impfungen", "Schutz zur richtigen Zeit, von den ersten Lebensmonaten bis ins hohe Alter – eingetragen im HILEDUVET-Gesundheitspass."], ["Das Labor", "Hämatologie-Analysegerät, Zentrifuge und Mikroskop arbeiten hier, in der Praxis: Hämatologie, Biochemie, Hormone und Immunologie – für Entscheidungen auf Basis von Daten."], ["Ultraschall & Röntgen", "Im Röntgenraum: das Röntgengerät mit eigenem Tisch. Und der Ultraschall zeigt die inneren Organe ganz ohne Schmerzen."], ["Chirurgie", "Im OP-Raum: Narkosegerät, Überwachung und OP-Leuchte. Jeder Eingriff wird vorher erklärt und danach nachbetreut."], ["Feierabend", "Der letzte Patient geht nach Hause. Morgen öffnen sich die Türen wieder um 10:00."]]
+    day:[["Die Türen öffnen sich", "Erster Halt: der Behandlungsraum mit dem höhenverstellbaren Edelstahltisch. Untersuchung, Ihre Fragen, ein klarer Plan."], ["Impfungen", "Schutz zur richtigen Zeit, von den ersten Lebensmonaten bis ins hohe Alter – eingetragen im HILEDUVET-Gesundheitspass."], ["Das Labor", "Hämatologie-Analysegerät, Zentrifuge und Mikroskop arbeiten hier, in der Praxis: Hämatologie, Biochemie, Hormone und Immunologie – für Entscheidungen auf Basis von Daten."], ["Ultraschall & Röntgen", "Im Röntgenraum: das Röntgengerät mit eigenem Tisch. Und der Ultraschall zeigt die inneren Organe ganz ohne Schmerzen."], ["Chirurgie", "Im OP-Raum: Narkosegerät, Überwachung und OP-Leuchte. Jeder Eingriff wird vorher erklärt und danach nachbetreut."], ["Feierabend", "Der letzte Patient geht nach Hause. Morgen öffnen sich die Türen wieder um 14:00."]]
   }
 };

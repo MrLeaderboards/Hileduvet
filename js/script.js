@@ -35,10 +35,10 @@
     root.lang = l;
     // page title + Google description follow the chosen language
     const META = {
-      ro: ['Cabinet Veterinar HILEDUVET Reghin · Állatorvosi Rendelő Szászrégen', 'Cabinet veterinar în Reghin, str. Verii nr. 6: consultații, chirurgie, vaccinări, laborator, ecografie și radiologie pentru câini și pisici. L–V 10–20, S 10–12. Tel. 0743 403 419.'],
-      hu: ['HILEDUVET Állatorvosi Rendelő Szászrégen · Cabinet Veterinar Reghin', 'Állatorvosi rendelő Szászrégenben, Verii utca 6.: konzultáció, sebészet, védőoltások, labor, ultrahang és röntgen kutyáknak és macskáknak. H–P 10–20, Szo 10–12. Tel. 0743 403 419.'],
-      en: ['HILEDUVET Veterinary Clinic · Reghin, Romania', 'Veterinary clinic in Reghin, Strada Verii 6: consultations, surgery, vaccinations, laboratory, ultrasound and X-ray for dogs and cats. Mon–Fri 10–20, Sat 10–12. Tel. 0743 403 419.'],
-      de: ['HILEDUVET Tierarztpraxis · Reghin, Rumänien', 'Tierarztpraxis in Reghin, Strada Verii 6: Sprechstunde, Chirurgie, Impfungen, Labor, Ultraschall und Röntgen für Hunde und Katzen. Mo–Fr 10–20, Sa 10–12. Tel. 0743 403 419.'],
+      ro: ['Cabinet Veterinar HILEDUVET Reghin · Állatorvosi Rendelő Szászrégen', 'Cabinet veterinar în Reghin, str. Verii nr. 6: consultații, chirurgie, vaccinări, laborator, ecografie și radiologie pentru câini și pisici. L–V 14–19, S 10–12. Tel. 0743 403 419.'],
+      hu: ['HILEDUVET Állatorvosi Rendelő Szászrégen · Cabinet Veterinar Reghin', 'Állatorvosi rendelő Szászrégenben, Verii utca 6.: konzultáció, sebészet, védőoltások, labor, ultrahang és röntgen kutyáknak és macskáknak. H–P 14–19, Szo 10–12. Tel. 0743 403 419.'],
+      en: ['HILEDUVET Veterinary Clinic · Reghin, Romania', 'Veterinary clinic in Reghin, Strada Verii 6: consultations, surgery, vaccinations, laboratory, ultrasound and X-ray for dogs and cats. Mon–Fri 14–19, Sat 10–12. Tel. 0743 403 419.'],
+      de: ['HILEDUVET Tierarztpraxis · Reghin, Rumänien', 'Tierarztpraxis in Reghin, Strada Verii 6: Sprechstunde, Chirurgie, Impfungen, Labor, Ultraschall und Röntgen für Hunde und Katzen. Mo–Fr 14–19, Sa 10–12. Tel. 0743 403 419.'],
     }[l] || null;
     if (META) { document.title = META[0];
     const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', META[1]); }
@@ -94,7 +94,7 @@
   }
 
   /* ================= "A day at the clinic" ================= */
-  const SLOTS = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00'];
+  const SLOTS = ['14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
   const clockVal = $('#clockVal'), dayTitle = $('#dayTitle'), dayText = $('#dayText');
   const dayImgs = $$('#dayMedia img'), labels = $$('#scrubLabels span');
   let zTop = 2, clockTl = null;
@@ -351,7 +351,7 @@
     });
   }
 
-  /* ---------- DAY: pinned clock scrubbing 10:00 → 20:00 ---------- */
+  /* ---------- DAY: pinned clock scrubbing 14:00 → 19:00 ---------- */
   if (!reduce) {
     let dotTrack = $('.scrub__track').offsetWidth;
     ScrollTrigger.addEventListener('refreshInit', () => { dotTrack = $('.scrub__track').offsetWidth; });
